@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratório de Tabelas HTML</title>
+    <link rel="icon" type="image/png" href="src/imagens/favicon.png">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        width: 900px;
+        margin: auto;
+      }
+
+      .header-principal,
+      footer {
+        text-align: center;
+        background-color: #1f4e78;
+        color: white;
+        padding: 20px;
+      }
+
+      .header-principal {
+        border: 2px solid black;
+      }
+
+      footer {
+        margin-top: 30px;
+      }
+
+      hr {
+        margin-top: 30px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid black;
+        padding: 10px;
+      }
+
+      caption {
+        font-size: 20px;
+        font-weight: bold;
+        padding: 10px;
+      }
+
+      .t-center {
+        text-align: center;
+      }
+
+      .th-azul {
+        background-color: #1f4e78;
+        color: white;
+      }
+
+      .th-cinza {
+        background-color: lightgray;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 class="header-principal">Laboratório de Tabelas HTML</h1>
+    <p class="t-center">
+      Página para testar os principais elementos e atributos utilizados em
+      tabelas.
+    </p>
+    <hr />
+
+    <!-- 1. TABELA SIMPLES -->
+    <h2>1. Tabela Simples</h2>
+    <p>
+      Principais tags: <strong>&lt;table&gt;</strong>,
+      <strong>&lt;tr&gt;</strong>, <strong>&lt;th&gt;</strong> e
+      <strong>&lt;td&gt;</strong>.
+    </p>
+    <table>
+      <tr>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Cidade</th>
+      </tr>
+      <tr>
+        <td>João</td>
+        <td>20</td>
+        <td>Ipameri</td>
+      </tr>
+      <tr>
+        <td>Maria</td>
+        <td>22</td>
+        <td>Catalão</td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <!-- 2. TABELA COM CAPTION -->
+    <h2>2. Tabela com Título</h2>
+    <table>
+      <caption>
+        Lista de Produtos
+      </caption>
+      <tr class="th-cinza">
+        <th>Produto</th>
+        <th>Quantidade</th>
+        <th>Preço</th>
+      </tr>
+      <tr>
+        <td>Notebook</td>
+        <td>5</td>
+        <td>R$ 3.500</td>
+      </tr>
+      <tr>
+        <td>Mouse</td>
+        <td>10</td>
+        <td>R$ 80</td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <!-- 3. THEAD, TBODY E TFOOT -->
+    <h2>3. Tabela Organizada</h2>
+    <p>
+      Utilizando: <strong>&lt;thead&gt;</strong>,
+      <strong>&lt;tbody&gt;</strong> e <strong>&lt;tfoot&gt;</strong>.
+    </p>
+    <table class="t-center">
+      <thead>
+        <tr class="th-azul">
+          <th>Disciplina</th>
+          <th>Nota 1</th>
+          <th>Nota 2</th>
+          <th>Média</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Programação Web</td>
+          <td>8,0</td>
+          <td>9,0</td>
+          <td>8,5</td>
+        </tr>
+        <tr>
+          <td>Banco de Dados</td>
+          <td>7,0</td>
+          <td>8,0</td>
+          <td>7,5</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="th-cinza">
+          <th colspan="3">Média Geral</th>
+          <th>8,0</th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <hr />
+
+    <!-- 4. COLSPAN -->
+    <h2>4. Mesclando Colunas com colspan</h2>
+    <p>
+      O atributo <strong>colspan</strong> permite que uma célula ocupe o espaço
+      de várias colunas.
+    </p>
+    <table class="t-center">
+      <tr>
+        <th colspan="3" class="th-azul" style="padding: 15px">
+          NOTAS DO ALUNO
+        </th>
+      </tr>
+      <tr>
+        <th>Disciplina</th>
+        <th>Nota</th>
+        <th>Situação</th>
+      </tr>
+      <tr>
+        <td>HTML</td>
+        <td>9,0</td>
+        <td>Aprovado</td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <!-- 5. ROWSPAN -->
+    <h2>5. Mesclando Linhas com rowspan</h2>
+    <p>
+      O atributo <strong>rowspan</strong> permite que uma célula ocupe o espaço
+      de várias linhas.
+    </p>
+    <table class="t-center">
+      <tr class="th-cinza">
+        <th>Aluno</th>
+        <th>Disciplina</th>
+      </tr>
+      <tr>
+        <td rowspan="3" style="font-weight: bold">João</td>
+        <td>HTML</td>
+      </tr>
+      <tr>
+        <td>CSS</td>
+      </tr>
+      <tr>
+        <td>JavaScript</td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <!-- 6. COLSPAN + ROWSPAN -->
+    <h2>6. Combinando colspan e rowspan</h2>
+    <table class="t-center">
+      <tr class="th-azul">
+        <th rowspan="2">Aluno</th>
+        <th colspan="2">Notas</th>
+      </tr>
+      <tr class="th-azul">
+        <th>Nota 1</th>
+        <th>Nota 2</th>
+      </tr>
+      <tr>
+        <td>Maria</td>
+        <td>8,0</td>
+        <td>9,0</td>
+      </tr>
+      <tr>
+        <td>Pedro</td>
+        <td>7,0</td>
+        <td>8,5</td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <!-- RODAPÉ -->
+    <footer>
+      <strong>Programação para Web I</strong>
+      <p>Laboratório prático de Tabelas HTML</p>
+    </footer>
+  </body>
+</html>
